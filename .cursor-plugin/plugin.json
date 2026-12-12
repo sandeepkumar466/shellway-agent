@@ -7,7 +7,7 @@
   "repository": "https://github.com/sandeepkumar466/shellway-agent",
   "license": "MIT",
   "keywords": ["mcp", "remote", "terminal", "files", "ssh", "home-lab", "devops"],
-  "logo": ".claude-plugin/icon.png",
+  "logo": "https://getshellway.com/favicon.png",
   "skills": "skills/",
   "mcpServers": {
     "shellway": { "url": "https://mcp.getshellway.com/mcp" }
