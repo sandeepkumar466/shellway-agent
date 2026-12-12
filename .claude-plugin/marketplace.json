@@ -2,15 +2,14 @@
   "name": "shellway",
   "description": "Shellway — your own computers and servers, from your AI agent.",
   "owner": {
-    "name": "Shellway",
-    "email": "support@getshellway.com"
+    "name": "Shellway"
   },
   "plugins": [
     {
       "name": "shellway",
-      "source": "./",
+      "source": "./claude",
       "description": "Run commands, read and edit files on your own computers through the Shellway MCP relay.",
-      "version": "1.0.3"
+      "version": "1.0.4"
     }
   ]
 }

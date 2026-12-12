@@ -1,7 +1,7 @@
 {
   "name": "shellway",
   "description": "Let your AI agent work on your own computers and servers through Shellway: run commands, read and edit files, search — from any device, no open ports.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": {
     "name": "Shellway",
     "url": "https://getshellway.com"
@@ -13,9 +13,9 @@
     "remote",
     "terminal",
     "files",
-    "ssh",
     "home-lab",
-    "devops"
+    "devops",
+    "remote-access"
   ],
   "repository": "https://github.com/sandeepkumar466/shellway-agent",
   "privacyPolicyUrl": "https://getshellway.com/privacy/",
