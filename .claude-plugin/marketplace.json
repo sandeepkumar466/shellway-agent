@@ -10,7 +10,7 @@
       "name": "shellway",
       "source": "./",
       "description": "Run commands, read and edit files on your own computers through the Shellway MCP relay.",
-      "version": "1.0.1"
+      "version": "1.0.2"
     }
   ]
 }
