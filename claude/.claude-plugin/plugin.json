@@ -1,7 +1,7 @@
 {
   "name": "shellway",
-  "description": "Let your AI agent work on your own computers and servers through Shellway: run commands, read and edit files, search — from any device, no open ports.",
-  "version": "1.0.4",
+  "description": "Let Claude work on your own Windows, Mac and Linux computers and servers: run commands, read and edit files, fix problems, even from your phone. No open ports.",
+  "version": "1.0.5",
   "author": {
     "name": "Shellway",
     "url": "https://getshellway.com"
@@ -10,12 +10,18 @@
   "license": "MIT",
   "keywords": [
     "mcp",
-    "remote",
-    "terminal",
-    "files",
-    "home-lab",
+    "remote-access",
+    "windows",
+    "macos",
+    "linux",
+    "server",
     "devops",
-    "remote-access"
+    "home-lab",
+    "raspberry-pi",
+    "nas",
+    "files",
+    "terminal",
+    "automation"
   ],
   "repository": "https://github.com/sandeepkumar466/shellway-agent",
   "privacyPolicyUrl": "https://getshellway.com/privacy/",

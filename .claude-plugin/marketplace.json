@@ -8,8 +8,8 @@
     {
       "name": "shellway",
       "source": "./claude",
-      "description": "Run commands, read and edit files on your own computers through the Shellway MCP relay.",
-      "version": "1.0.4"
+      "description": "Let Claude work on your own Windows, Mac and Linux computers and servers through Shellway.",
+      "version": "1.0.5"
     }
   ]
 }
