@@ -9,7 +9,7 @@
       "name": "shellway",
       "source": "./claude",
       "description": "Let Claude work on your own Windows, Mac and Linux computers and servers through Shellway.",
-      "version": "1.0.5"
+      "version": "1.0.6"
     }
   ]
 }
