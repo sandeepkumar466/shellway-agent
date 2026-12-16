@@ -1,12 +1,6 @@
 ---
 name: shellway
-description: >
-  Work on the user's own computers and servers through the Shellway MCP server (mcp.getshellway.com):
-  run shell commands, read/write/search files, start long processes, list connected devices. Use this
-  skill whenever the user asks to do something ON their machine or server — "check my disk", "fix the
-  failing service", "find the big files in Downloads", "run the tests in ~/code/app", "deploy to my VPS",
-  "look at my home lab" — or mentions Shellway, a paired computer, a Raspberry Pi, NAS, Proxmox, or a
-  remote Linux box they own.
+description: "Work on the user's own computers and servers through the Shellway MCP server (mcp.getshellway.com): run shell commands, read/write/search files, start long processes, list connected devices. Use this skill whenever the user asks to do something ON their machine or server — \"check my disk\", \"fix the failing service\", \"find the big files in Downloads\", \"run the tests in ~/code/app\", \"deploy to my VPS\", \"look at my home lab\" — or mentions Shellway, a paired computer, a Raspberry Pi, NAS, Proxmox, or a remote Linux box they own.\n"
 ---
 
 # Shellway: your agent on the user's own computers
