@@ -1,15 +1,15 @@
 ---
 name: windows-pc-help
 description: >
-  Help with the user's own Windows PC through the Shellway connector: a slow PC, a full disk, Windows
+  Help with the user's own Windows PC through the getshellway connector: a slow PC, a full disk, Windows
   updates, programs that start with Windows, or an app that will not open. Use this skill when the user
   says things like "my PC is slow", "my C drive is full", "why is my laptop so slow to start" or
-  "check my Windows updates" about a computer they have connected to Shellway.
+  "check my Windows updates" about a computer they have connected to getshellway.
 ---
 
 # Windows PC help
 
-Work on the user's own Windows computer through the Shellway tools. Look first, explain what you
+Work on the user's own Windows computer through the getshellway tools. Look first, explain what you
 found in plain words, and change nothing until the user agrees.
 
 ## Start

@@ -1,15 +1,15 @@
 ---
 name: server-health-check
 description: >
-  Check the health of the user's own Linux server through the Shellway connector: a service that is
+  Check the health of the user's own Linux server through the getshellway connector: a service that is
   down, a website that does not answer, disk or memory running out, or errors in the logs. Use this
   skill when the user says "my server is down", "is my site up", "check my VPS", "why did my service
-  stop" or "how much disk is left" about a server they have connected to Shellway.
+  stop" or "how much disk is left" about a server they have connected to getshellway.
 ---
 
 # Server health check
 
-Work on the user's own server through the Shellway tools. Collect facts first, then explain the most
+Work on the user's own server through the getshellway tools. Collect facts first, then explain the most
 likely cause, then propose one fix and wait for a yes.
 
 ## Start

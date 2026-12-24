@@ -1,15 +1,15 @@
 ---
 name: find-and-tidy-files
 description: >
-  Find, sort and tidy files on the user's own computer through the Shellway connector: find a lost
+  Find, sort and tidy files on the user's own computer through the getshellway connector: find a lost
   document, list the biggest files, find duplicates, or sort a messy Downloads or Desktop folder into
   folders. Use this skill when the user says "find my invoice from last month", "what are the biggest
-  files", "clean up my Downloads" or "organise my Desktop" about a computer connected to Shellway.
+  files", "clean up my Downloads" or "organise my Desktop" about a computer connected to getshellway.
 ---
 
 # Find and tidy files
 
-Work on the user's own computer through the Shellway tools. Finding is safe; moving and deleting
+Work on the user's own computer through the getshellway tools. Finding is safe; moving and deleting
 need the user's yes.
 
 ## Start
@@ -19,12 +19,12 @@ need the user's yes.
 ## Finding
 - Use the search tools by name, type or date. For long searches, start the search and collect the
   results as they come in.
-- Show the best matches with their folder, size and date, and offer to give the user the file.
+- Show the best matches with their folder, size and date, and offer to open or read the right one.
 
 ## Tidying
 - Look at the folder first and propose a plan: which folders to create (for example by type or by
   month) and which files go where. Show the plan before you move anything.
-- Move files in small batches and report what moved. Never overwrite a file with the same name:
+- Move files a few at a time and report what moved. Never overwrite a file with the same name:
   keep both.
 - For duplicates or files to delete, list them with sizes and move them to a folder named
   "to delete" instead of deleting, unless the user asks for permanent deletion.

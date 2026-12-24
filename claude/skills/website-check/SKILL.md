@@ -2,14 +2,14 @@
 name: website-check
 description: >
   Find out why the user's own website or web app is down or slow, from the server that runs it,
-  through the Shellway connector: is the web server running, does the site answer, is the certificate
+  through the getshellway connector: is the web server running, does the site answer, is the certificate
   valid, is the disk full, what do the error logs say. Use this skill when the user says "my website is
-  down", "my site is slow", "502 error on my site" or "SSL expired" about a server connected to Shellway.
+  down", "my site is slow", "502 error on my site" or "SSL expired" about a server connected to getshellway.
 ---
 
 # Website check
 
-Work on the user's own server through the Shellway tools. Collect facts first, explain the most
+Work on the user's own server through the getshellway tools. Collect facts first, explain the most
 likely cause, then propose one fix and wait for a yes.
 
 ## Start

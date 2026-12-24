@@ -1,1 +1,12 @@
-{"name":"shellway","description":"Let your AI agent work on your own computers and servers through Shellway.","version":"1.0.0","mcpServers":{"shellway":{"httpUrl":"https://mcp.getshellway.com/mcp"}},"contextFileName":"skills/shellway/SKILL.md"}
+{
+  "name": "getshellway",
+  "description": "Work on your own Windows, Mac and Linux computers and servers from your AI assistant: run commands, read and edit files, search, and fix problems. No open ports.",
+  "version": "1.1.0",
+  "mcpServers": {
+    "getshellway": {
+      "url": "https://mcp.getshellway.com/mcp",
+      "type": "http"
+    }
+  },
+  "contextFileName": "skills/getshellway/SKILL.md"
+}

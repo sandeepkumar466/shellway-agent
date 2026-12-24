@@ -2,14 +2,14 @@
 name: backup-check
 description: >
   Check whether backups on the user's own computers and servers are really running through the
-  Shellway connector: when the last backup ran, whether it finished, how big it is and whether there is
+  getshellway connector: when the last backup ran, whether it finished, how big it is and whether there is
   space for the next one. Use this skill when the user asks "are my backups working", "when did my
-  last backup run", "check my server backup" or "is my NAS backing up" about machines connected to Shellway.
+  last backup run", "check my server backup" or "is my NAS backing up" about machines connected to getshellway.
 ---
 
 # Backup check
 
-Work on the user's own machines through the Shellway tools. Report facts with dates and sizes; do
+Work on the user's own machines through the getshellway tools. Report facts with dates and sizes; do
 not start, stop or delete backups without a yes.
 
 ## Start
@@ -26,7 +26,7 @@ not start, stop or delete backups without a yes.
 ## Report
 - One short summary: working, not working, or unclear, with the evidence.
 - If something is wrong, suggest one fix and ask before making any change. A test restore of one
-  small file to a separate folder is the best proof that a backup works; offer it, do not force it.
+  file to a separate folder is the best proof that a backup works; offer it, do not force it.
 
 ## Safety
 - Never delete backups, change schedules or restart services without the user's yes.

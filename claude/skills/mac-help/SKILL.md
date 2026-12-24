@@ -1,15 +1,15 @@
 ---
 name: mac-help
 description: >
-  Help with the user's own Mac through the Shellway connector: a slow Mac, a full disk, apps that
+  Help with the user's own Mac through the getshellway connector: a slow Mac, a full disk, apps that
   start at login, an app that will not open, or software updates. Use this skill when the user says
   things like "my Mac is slow", "my MacBook storage is full", "what is using my memory" or "check my
-  Mac" about a Mac they have connected to Shellway.
+  Mac" about a Mac they have connected to getshellway.
 ---
 
 # Mac help
 
-Work on the user's own Mac through the Shellway tools. Look first, explain what you found in plain
+Work on the user's own Mac through the getshellway tools. Look first, explain what you found in plain
 words, and change nothing until the user agrees.
 
 ## Start

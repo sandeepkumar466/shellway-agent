@@ -1,0 +1,704 @@
+{
+  "author": "sandeepkumar466",
+  "authorUrl": "https://github.com/sandeepkumar466",
+  "cloudEndpoint": "https://mcp.getshellway.com/mcp",
+  "description": "Let ChatGPT, Claude, Cursor and other MCP clients run commands and read, edit and search files on your own Windows, Mac and Linux computers. Remote MCP server with OAuth sign-in. No open ports or VPN.",
+  "homepage": "https://getshellway.com",
+  "icon": "https://getshellway.com/favicon.png",
+  "identifier": "sandeepkumar466-shellway-agent",
+  "name": "getshellway",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "remote-access",
+    "terminal",
+    "files",
+    "ssh",
+    "devops",
+    "computer-control",
+    "chatgpt",
+    "claude"
+  ],
+  "tools": [
+    {
+      "name": "list_devices",
+      "title": "List my computers",
+      "description": "List the computers connected to this getshellway account and whether each is online.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "run_command",
+      "title": "Run a command",
+      "description": "Run a shell command on the user's computer and return stdout, stderr and the exit code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "command": {
+            "type": "string",
+            "description": "Shell command to run."
+          },
+          "cwd": {
+            "type": "string",
+            "description": "Working directory. Defaults to the user's home directory."
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "description": "Kill the command after this many seconds (default 90, max 600)."
+          }
+        },
+        "required": [
+          "command"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "read_file",
+      "title": "Read a file",
+      "description": "Read a text file from the user's computer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "path": {
+            "type": "string"
+          },
+          "max_bytes": {
+            "type": "number",
+            "description": "Default 200000."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "write_file",
+      "title": "Write a file",
+      "description": "Create or overwrite a text file on the user's computer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "append": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "edit_block",
+      "title": "Edit part of a file",
+      "description": "Replace exact text inside an existing text file. Safer than rewriting the whole file: it fails, and changes nothing, if old_string is not found or appears a different number of times than expected_replacements (default 1).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "path": {
+            "type": "string"
+          },
+          "old_string": {
+            "type": "string",
+            "description": "Exact text to find (including whitespace). Must not be empty."
+          },
+          "new_string": {
+            "type": "string",
+            "description": "Text to put in its place."
+          },
+          "expected_replacements": {
+            "type": "number",
+            "description": "How many times old_string should appear. Default 1."
+          }
+        },
+        "required": [
+          "path",
+          "old_string",
+          "new_string"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_files",
+      "title": "Search files",
+      "description": "Search under a folder either by file name (mode \"name\", supports * and ?) or by text inside files (mode \"content\"). Skips node_modules, .git and binary or very large files. Results are capped.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "path": {
+            "type": "string",
+            "description": "Folder to search in."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "Name pattern (name mode) or plain text (content mode)."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "name",
+              "content"
+            ],
+            "description": "Default \"name\"."
+          },
+          "max_results": {
+            "type": "number",
+            "description": "Default 100, max 500."
+          },
+          "ignore_case": {
+            "type": "boolean",
+            "description": "Default true."
+          }
+        },
+        "required": [
+          "path",
+          "pattern"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "start_search",
+      "title": "Start an advanced search",
+      "description": "Search a folder in the background by file name or by text inside files, with optional regular expression, file-type filter (for example \"*.js,*.ts\") and lines of context around each match. Returns the first results and a search_id; use get_more_search_results for the rest. Good for big folders and many matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "path": {
+            "type": "string",
+            "description": "Folder to search in."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "What to look for: a name pattern (name mode) or text (content mode). Treated as a regular expression when regex is true."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "name",
+              "content"
+            ],
+            "description": "Default \"name\"."
+          },
+          "regex": {
+            "type": "boolean",
+            "description": "Treat pattern as a regular expression. Default false."
+          },
+          "ignore_case": {
+            "type": "boolean",
+            "description": "Default true."
+          },
+          "file_pattern": {
+            "type": "string",
+            "description": "Content mode only: only search files whose name matches, for example \"*.js\" or \"*.js,*.ts\"."
+          },
+          "context_lines": {
+            "type": "number",
+            "description": "Content mode only: lines to show before and after each match, 0 to 5. Default 0."
+          },
+          "max_results": {
+            "type": "number",
+            "description": "Results to return per call, default 100, max 500."
+          }
+        },
+        "required": [
+          "path",
+          "pattern"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_more_search_results",
+      "title": "Get more search results",
+      "description": "Read the next results of a search started with start_search. Waits a moment if the search is still running.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "search_id": {
+            "type": "string",
+            "description": "The search_id returned by start_search."
+          },
+          "max_results": {
+            "type": "number",
+            "description": "Default 100, max 500."
+          },
+          "wait_ms": {
+            "type": "number",
+            "description": "How long to wait for new results while the search runs, default 1500, max 5000."
+          }
+        },
+        "required": [
+          "search_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "stop_search",
+      "title": "Stop a search",
+      "description": "Stop a search started with start_search. Results found so far can still be read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "search_id": {
+            "type": "string",
+            "description": "The search_id returned by start_search."
+          }
+        },
+        "required": [
+          "search_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "read_multiple_files",
+      "title": "Read several files",
+      "description": "Read up to 20 text files in one call. A file that cannot be read is reported inline and does not stop the others.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Up to 20 file paths."
+          },
+          "max_bytes": {
+            "type": "number",
+            "description": "Per file. Default 100000."
+          }
+        },
+        "required": [
+          "paths"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_file_info",
+      "title": "Get file details",
+      "description": "Show the type, size, modified and created time and permissions of a file or folder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "move_file",
+      "title": "Move or rename",
+      "description": "Move or rename a file or folder. Refuses to overwrite: if the destination already exists nothing is moved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "destination"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_directory",
+      "title": "Create a folder",
+      "description": "Create a folder, including any missing parent folders. Does nothing if it already exists.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "start_process",
+      "title": "Start a background process",
+      "description": "Start a command that keeps running (a dev server, a build, a Python or Node shell, an ssh session) and return its first output. Use read_process_output and interact_with_process to follow up and force_terminate to stop it. There is no terminal, so full-screen programs and password prompts will not work. At most 5 run at once; one nobody touches for 30 minutes is stopped.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "command": {
+            "type": "string",
+            "description": "Shell command to start."
+          },
+          "cwd": {
+            "type": "string",
+            "description": "Working directory. Defaults to the user's home directory."
+          },
+          "wait_ms": {
+            "type": "number",
+            "description": "How long to wait for first output. Default 1500, max 30000."
+          }
+        },
+        "required": [
+          "command"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "interact_with_process",
+      "title": "Send input to a process",
+      "description": "Type text into a process started with start_process (add a newline to press Enter) and return what it prints next.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "pid": {
+            "type": "number",
+            "description": "The pid returned by start_process."
+          },
+          "input": {
+            "type": "string"
+          },
+          "wait_ms": {
+            "type": "number",
+            "description": "Default 2000, max 30000."
+          }
+        },
+        "required": [
+          "pid",
+          "input"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "read_process_output",
+      "title": "Read a process's new output",
+      "description": "Return what a background process has printed since you last read it, and whether it is still running.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "pid": {
+            "type": "number",
+            "description": "The pid returned by start_process."
+          },
+          "wait_ms": {
+            "type": "number",
+            "description": "Wait up to this long for output. Default 500, max 30000."
+          }
+        },
+        "required": [
+          "pid"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_sessions",
+      "title": "List background processes",
+      "description": "List the background processes that getshellway started on this computer, with their status and unread output.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "force_terminate",
+      "title": "Stop a background process",
+      "description": "Stop a process started with start_process (and anything it started). Only processes getshellway started can be stopped this way.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "pid": {
+            "type": "number",
+            "description": "The pid returned by start_process."
+          }
+        },
+        "required": [
+          "pid"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_processes",
+      "title": "List running programs",
+      "description": "Show the programs running on the computer (pid, user, CPU, memory, running time, name), busiest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_directory",
+      "title": "List a folder",
+      "description": "List files and folders in a directory. Pass recursive:true to walk subdirectories (default depth 3, max 10, capped at 2000 entries).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "path": {
+            "type": "string"
+          },
+          "recursive": {
+            "type": "boolean",
+            "description": "Walk subdirectories. Default false."
+          },
+          "max_depth": {
+            "type": "number",
+            "description": "How many levels deep when recursive is true. Default 3, max 10."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "download_file",
+      "title": "Download a file",
+      "description": "Download a file from a URL and save it to the computer. Max 500 MB. Creates any missing parent folders.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "url": {
+            "type": "string",
+            "description": "The URL to download from (http:// or https://)."
+          },
+          "path": {
+            "type": "string",
+            "description": "Where to save the file on the computer."
+          }
+        },
+        "required": [
+          "url",
+          "path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "open_file",
+      "title": "Open a file or URL",
+      "description": "Open a file or URL with the default application on the computer (like double-clicking it). Use for images, PDFs, URLs or any file you want the user to see.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "Device name. Optional when the account has only one online device."
+          },
+          "path": {
+            "type": "string",
+            "description": "Absolute path to a file, or a URL starting with http:// or https://."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "version": "1.1.0"
+}
