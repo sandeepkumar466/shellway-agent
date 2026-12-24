@@ -2,7 +2,7 @@
   "mcpServers": {
     "shellway": {
       "type": "http",
-      "url": "https://mcp.getshellway.com/mcp"
+      "url": "https://mcp.getshellway.com/mcp/claude"
     }
   }
 }

@@ -20,8 +20,8 @@ Some screens and commands still use the short name `shellway`. It is the same se
 
 ## What it can do on your computer
 
-Your assistant acts on the computers you connect, as your own user account. Depending on your plan
-and the settings on each computer, it can:
+Your assistant acts on the computers you connect, as your own user account. Depending on
+the settings on each computer, it can:
 
 - **Read:** list folders, read files, search by name or by text, and list running programs.
 - **Change files:** create, edit, overwrite, move and rename files. Through commands it can also
@@ -29,10 +29,9 @@ and the settings on each computer, it can:
 - **Run commands:** any shell command your account can run, including installing software,
   restarting services, sending data over the network, and stopping programs. Long jobs can keep running in the background.
 - **Download and open:** save a file from a web address, and open files or links on the computer.
-- **Control the desktop and a browser:** take screenshots, click and type, only on a computer where
-  you turned this on. If you add the browser extension, this can include the sites you are signed in to.
-- **Run jobs later:** schedule steps, and work with Tally on computers that have it, where these
-  tools are available on your account.
+
+This plugin has no tools to control a browser or the desktop. It cannot click or type on websites
+or use the sites you are signed in to. `open_file` can open a link in your normal browser, and that is all it does there.
 
 You can set read-only mode, allowed folders and blocked commands on each computer, and remove a
 computer from your dashboard at any time.
