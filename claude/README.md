@@ -20,22 +20,29 @@ Some screens and commands still use the short name `shellway`. It is the same se
 
 ## What it can do on your computer
 
-Your assistant acts on the computers you connect, as your own user account. Depending on your plan
+Your assistant acts only on the computers you connect, as your own user account. Depending on your plan
 and the settings on each computer, it can:
 
-- **Read:** list folders, read files, search by name or by text, and list running programs.
-- **Change files:** create, edit, overwrite, move and rename files. Through commands it can also
-  delete them.
+- **Read:** list folders, read files, search by name or by text, list running programs, and take a
+  screenshot or list open windows (these only look).
+- **Change files:** create, edit, overwrite, move and rename files, copy a file between your own
+  computers, and undo changes it made. Through commands it can also delete them.
 - **Run commands:** any shell command your account can run, including installing software,
   restarting services, sending data over the network, and stopping programs. Long jobs can keep running in the background.
 - **Download and open:** save a file from a web address, and open files or links on the computer.
-- **Control the desktop and a browser:** take screenshots, click and type, only on a computer where
-  you turned this on. If you add the browser extension, this can include the sites you are signed in to.
-- **Run jobs later:** schedule steps, and work with Tally on computers that have it, where these
-  tools are available on your account.
+- **Jobs and schedules:** run steps in the background or on a schedule, and email you (the account
+  owner) when a job ends if you ask for it. Webhook tools send a short signed message to a web address you set.
+- **Several computers:** run a fix on several of your own computers after a preview, and add or remove
+  people in your own Fleet View workspace.
+- **Tally:** write an entry you prepared into your own Tally company, where Tally tools are on.
+
+It does not post anything publicly, make payments or change access to anyone else's accounts.
+
+**No browser or screen control.** The server address in this plugin is the getshellway address made for
+the Claude directory. It has no tools that click, type, open websites in your browser or control apps on your screen.
 
 You can set read-only mode, allowed folders and blocked commands on each computer, and remove a
-computer from your dashboard at any time.
+computer from your dashboard at any time. The assistant cannot change these rules.
 
 ## Where your data goes
 
