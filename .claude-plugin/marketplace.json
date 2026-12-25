@@ -2,14 +2,14 @@
   "name": "shellway",
   "description": "getshellway: your own computers and servers, from your AI agent.",
   "owner": {
-    "name": "getshellway"
+    "name": "Shellway"
   },
   "plugins": [
     {
       "name": "shellway",
       "source": "./claude",
       "description": "Let Claude work on your own Windows, Mac and Linux computers and servers through getshellway.",
-      "version": "1.1.1"
+      "version": "1.1.2"
     }
   ]
 }
